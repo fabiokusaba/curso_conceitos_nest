@@ -1,0 +1,16 @@
+services:
+  db:
+    container_name: curso_nestjs_db
+    image: postgres:16
+    ports:
+      - "5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: curso_nestjs
+
+volumes:
+  db:
+    driver: local

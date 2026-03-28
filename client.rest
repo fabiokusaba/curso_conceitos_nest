@@ -1,0 +1,138 @@
+@baseUrl = http://localhost:3000
+@token = {{login.response.body.token}}
+@refreshToken = {{login.response.body.refreshToken}}
+
+### AppControllerGetHello
+
+# @name AppControllerGetHello
+GET {{baseUrl}}/home/hello
+
+### ExemploDeRota
+
+# @name ExemploDeRota
+GET {{baseUrl}}/home/exemplo
+
+### ConceitosManualController
+
+# @name ConceitosManualControllerHome
+GET {{baseUrl}}/conceitos-manual
+
+### ConceitosAutomaticoController
+
+# @name ConceitosAutomaticoControllerHome
+GET {{baseUrl}}/conceitos-automatico
+
+### RECADOS
+
+# @name findAll
+GET {{baseUrl}}/recados
+    ?limit=10
+    &offset=0
+    Authorization: Bearer AquiSimVemOToken
+###
+# @name findOne
+GET {{baseUrl}}/recados/3
+###
+# @name create
+POST {{baseUrl}}/recados
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "texto": "Olá, João Silva! Tudo bem e você?",
+    "para": 6
+}
+###
+# @name update
+PATCH {{baseUrl}}/recados/3
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "texto": "Recado atualizado",
+    "lido": true
+}
+###
+# @name delete
+DELETE {{baseUrl}}/recados/2
+Authorization: Bearer {{token}}
+
+### PESSOAS
+
+# @name create
+POST {{baseUrl}}/pessoas
+Content-Type: application/json
+
+{
+    "nome": "Joao Pereira",
+    "email": "joaopereira@example.com",
+    "password": "123456",
+    "routePolicies": ["CREATE_RECADO", "FIND_ONE_RECADO"],
+}
+
+###
+
+# @name findAll
+GET {{baseUrl}}/pessoas
+?limit=10
+&offset=0
+Authorization: Bearer {{token}}
+
+###
+
+# @name findOne
+GET {{baseUrl}}/pessoas/4
+Authorization: Bearer {{token}}
+
+###
+
+# @name update
+PATCH {{baseUrl}}/pessoas/8
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nome": "Maria Aparecida Silva",
+    "password": "123456"
+}
+
+###
+
+# @name remove
+DELETE {{baseUrl}}/pessoas/1
+Authorization: Bearer {{token}}
+
+### AUTH
+
+# @name login
+POST {{baseUrl}}/auth
+Content-Type: application/json
+
+{
+  "email": "joaopereira@example.com",
+  "password": "123456"
+}
+
+### REFRESH TOKEN
+# @name reAuthenticate
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+    "refreshToken": "{{refreshToken}}"
+}
+
+### UPLOAD
+POST {{baseUrl}}/pessoas/upload-photo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----BoundaryDelimitadorHttp
+
+------BoundaryDelimitadorHttp
+Content-Disposition: form-data; name="file"; filename="panda-avatar.jpg"
+Content-Type: image/jpeg
+
+< ./dev/images/panda-avatar.jpg
+------BoundaryDelimitadorHttp--
+
+### Ver foto
+GET {{baseUrl}}/pictures
